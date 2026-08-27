@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>REVO STORE ✦ Streetwear de Alta Gama & Custom Wear 2026</title>
+  <meta name="description" content="REVO STORE — Prendas sin exceso. Solo estilo. Streetwear técnico de alta gama, siluetas contemporáneas y personalización industrial.">
+  <meta property="og:title" content="REVO STORE ✦ Streetwear de Alta Gama">
+  <meta property="og:description" content="Prendas sin exceso. Solo estilo. Custom wear y siluetas oversized 2026.">
+  <meta property="og:type" content="website">
+  
+  <!-- Favicon SVG Data-URI -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%230A0A0A'>✦</text></svg>">
+
+  <!-- CDNs EXACTOS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 
+            ink:'#0A0A0A', 
+            asphalt:'#171717', 
+            carbon:'#222222', 
+            bone:'#F5F5F7', 
+            fog:'#E5E5E5', 
+            line:'#2A2A2A' 
+          },
+          fontFamily: { 
+            display:['Syne','ui-sans-serif','sans-serif'], 
+            body:['Inter','ui-sans-serif','sans-serif'], 
+            mono:['"Space Mono"','ui-monospace','monospace'] 
+          },
+          letterSpacing: { 
+            mega:'-0.06em', 
+            tech:'0.35em' 
+          }, 
+          borderRadius: { 
+            card:'1.75rem' 
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    /* Desactivar scroll-behavior nativo para ceder el control total a Lenis */
+    html, body {
+      scroll-behavior: auto !important;
+      overflow-x: hidden;
+      background-color: #F5F5F7;
+    }
+
+    /* Grain Overlay Ultra Ligero con aceleración 3D */
+    .grain-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+
+    ::selection { background: #0A0A0A; color: #FFFFFF; }
+    ::-moz-selection { background: #0A0A0A; color: #FFFFFF; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb { background: #333333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #555555; }
+
+    /* Tipografía Stroke Outline Hero (R1) */
+    .text-stroke-outline {
+      -webkit-text-stroke: 1.5px #0A0A0A;
+      color: transparent;
+    }
+
+    /* Marquee a 60fps */
+    @keyframes marqueeAnim {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeAnim 26s linear infinite;
+      will-change: transform;
+    }
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Steps de Scrollytelling aislados */
+    .scrolly-step {
+      opacity: 0.25;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      will-change: opacity, transform;
+    }
+    .scrolly-step.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Before / After Slider */
+    #ba-wrap {
+      --pos: 50%;
+    }
+    .ba-after-layer {
+      clip-path: inset(0 0 0 var(--pos));
+      will-change: clip-path;
+    }
+    .ba-handle-line {
+      left: var(--pos);
+      will-change: left;
+    }
+
+    /* Bloqueo Scroll Limpio */
+    body.no-scroll {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
+    /* Focus Visible A11y */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid #0A0A0A;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none !important; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-bone text-ink font-body antialiased selection:bg-ink selection:text-white relative pb-20 md:pb-0">
+  <!-- Capa de Ruido Texturizado -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- LOADER INICIAL -->
+  <div id="loader" class="fixed inset-0 z-[100] bg-ink text-bone flex flex-col justify-between p-8 md:p-14">
+    <div class="flex justify-between items-center font-mono text-xs tracking-widest text-neutral-500">
+      <span>REVO SYSTEM // HIGH PERFORMANCE</span>
+      <span>[ LOTE 003.201 ]</span>
+    </div>
+    <div class="space-y-4">
+      <div class="font-display text-4xl md:text-7xl font-extrabold tracking-mega uppercase">
+        REVO STORE <span class="text-neutral-600">✦</span>
+      </div>
+      <div class="w-full bg-neutral-900 h-1 rounded-full overflow-hidden">
+        <div id="loader-bar" class="bg-bone h-full w-0 transition-all duration-75"></div>
+      </div>
+    </div>
+    <div class="flex justify-between items-end font-mono">
+      <div class="text-xs text-neutral-400">CARGANDO RECURSOS Y TEXTURAS 3D...</div>
+      <div id="loader-count" class="text-5xl md:text-7xl font-bold tracking-tighter">000%</div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div id="toast" class="fixed top-24 right-6 z-[95] bg-ink text-bone px-5 py-3 rounded-full shadow-2xl flex items-center gap-3 border border-neutral-800 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span id="toast-msg" class="font-mono text-xs uppercase tracking-wider font-semibold">Producto añadido</span>
+  </div>
+
+  <!-- NAVBAR (Sin blur pesado para eliminar caídas de frame) -->
+  <header id="navbar" class="sticky top-0 z-50 bg-bone/95 border-b border-fog px-4 md:px-10 py-4 transition-all">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Marca -->
+      <a href="#hero" class="flex items-center gap-2 group focus:outline-none" data-magnetic>
+        <span class="font-display text-2xl md:text-3xl font-extrabold tracking-mega uppercase">REVO STORE</span>
+        <span class="text-xs font-mono group-hover:rotate-45 transition-transform">✦</span>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-8 font-mono text-xs tracking-widest uppercase text-neutral-600">
+        <a href="#hero" class="hover:text-ink transition-colors">Inicio</a>
+        <a href="#bestsellers" class="hover:text-ink transition-colors">Catálogo</a>
+        <a href="#custom" class="hover:text-ink transition-colors">Custom</a>
+        <a href="#scrolly" class="hover:text-ink transition-colors">Nosotros</a>
+        <a href="#footer" class="hover:text-ink transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Cuenta técnica ID -->
+      <div class="hidden xl:block font-mono text-xs text-neutral-400">
+        account id — revo-001
+      </div>
+
+      <!-- Buscador y Acciones -->
+      <div class="flex items-center gap-3">
+        <div class="relative hidden sm:block">
+          <input id="search-input" type="text" placeholder="BUSCAR DROP..." 
+                 class="bg-fog/60 focus:bg-white text-ink text-xs font-mono uppercase px-3.5 py-2 pl-8 rounded-full border border-transparent focus:border-ink w-36 focus:w-48 transition-all outline-none"
+                 aria-label="Buscar producto">
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"></i>
+        </div>
+
+        <!-- Botón Carrito -->
+        <button id="cart-open" aria-haspopup="dialog" aria-expanded="false" class="relative bg-ink text-bone p-2.5 md:px-4 md:py-2 rounded-full flex items-center gap-2 text-xs font-mono tracking-wider hover:bg-carbon transition-colors" data-magnetic aria-label="Abrir bolsa de compra">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden md:inline uppercase">Bolsa</span>
+          <span id="cart-count" class="bg-white text-ink font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Toggle Menú Mobile -->
+        <button id="menu-open" aria-haspopup="dialog" aria-expanded="false" class="lg:hidden p-2 text-ink hover:bg-fog rounded-full transition-colors" aria-label="Abrir menú de navegación">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ MOBILE FULLSCREEN -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú principal móvil" class="fixed inset-0 z-[80] bg-ink text-bone flex flex-col justify-between p-8 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="flex justify-between items-center border-b border-line pb-6">
+      <span class="font-display text-xl font-bold tracking-mega uppercase">REVO MENU</span>
+      <button id="menu-close" class="p-2 text-bone hover:text-neutral-400" aria-label="Cerrar menú">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-6 font-display text-3xl font-extrabold uppercase tracking-mega">
+      <a href="#hero" class="mobile-nav-link hover:text-neutral-400 transition-colors">01. Inicio</a>
+      <a href="#bestsellers" class="mobile-nav-link hover:text-neutral-400 transition-colors">02. Catálogo</a>
+      <a href="#custom" class="mobile-nav-link hover:text-neutral-400 transition-colors">03. Custom Wear</a>
+      <a href="#scrolly" class="mobile-nav-link hover:text-neutral-400 transition-colors">04. Despiece Técnico</a>
+      <a href="#footer" class="mobile-nav-link hover:text-neutral-400 transition-colors">05. Contacto</a>
+    </nav>
+    <div class="font-mono text-xs text-neutral-500 flex justify-between">
+      <span>REVO STORE © 2026</span>
+      <span>MADRID, ES</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION (R1 Aura Store Pattern) -->
+    <section id="hero" class="relative min-h-[90vh] md:min-h-[94vh] flex items-center justify-center overflow-hidden px-4 md:px-10 py-12">
+      <!-- Marco Viewport Estilo R1 -->
+      <div class="w-full max-w-7xl mx-auto h-full border border-neutral-300 rounded-card p-6 md:p-12 relative flex flex-col justify-between bg-white/60 shadow-sm overflow-hidden">
+        
+        <!-- Top bar interna -->
+        <div class="flex justify-between items-start z-30 font-mono text-xs uppercase tracking-widest text-neutral-500">
+          <div>
+            <span class="text-ink font-bold">[ 001 ]</span> NUEVA TEMPORADA
+          </div>
+          <div class="hidden sm:flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-ink"></span>
+            DROP DISPONIBLE EN LÍNEA
+          </div>
+        </div>
+
+        <!-- Tipografía Gigante Partida + Modelo en Capas -->
+        <div class="relative my-8 md:my-16 py-12 flex items-center justify-center">
+          <!-- Capa 1: Texto Sólido de Fondo -->
+          <div class="absolute inset-0 flex items-center justify-between w-full pointer-events-none select-none z-0">
+            <span class="font-display text-[17vw] leading-none font-extrabold tracking-mega text-ink">REVO</span>
+            <span class="font-display text-[17vw] leading-none font-extrabold tracking-mega text-ink">STORE</span>
+          </div>
+
+          <!-- Capa 2: Contenedor 3D Three.js -->
+          <div class="relative z-10 w-full max-w-md md:max-w-xl h-[420px] md:h-[580px] mx-auto flex items-center justify-center">
+            <div id="hero-3d" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+            <img id="hero-model-fallback" 
+                 src="https://images.unsplash.com/photo-1520975954732-35dd22299614?q=80&w=1200&auto=format&fit=crop" 
+                 alt="Modelo REVO Streetwear" 
+                 fetchpriority="high"
+                 class="absolute inset-0 w-full h-full object-contain pointer-events-none drop-shadow-2xl transition-opacity duration-700 hidden"
+                 onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop'">
+          </div>
+
+          <!-- Capa 3: Texto Outline Delantero -->
+          <div class="absolute inset-0 flex items-center justify-between w-full pointer-events-none select-none z-20" aria-hidden="true">
+            <span class="font-display text-[17vw] leading-none font-extrabold tracking-mega text-stroke-outline">REVO</span>
+            <span class="font-display text-[17vw] leading-none font-extrabold tracking-mega text-stroke-outline">STORE</span>
+          </div>
+        </div>
+
+        <!-- Footer del Hero -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end z-30 pt-6 border-t border-neutral-200">
+          <div class="md:col-span-6 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-tech text-neutral-400">FILOSOFÍA // 2026</div>
+            <h2 class="font-display text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-ink leading-tight">
+              Prendas sin exceso. Solo estilo.
+            </h2>
+            <p class="font-body text-sm text-neutral-600 max-w-md">
+              Siluetas modernas, textiles premium y diseño honesto. Para quienes escogen simplicidad técnica y presencia visual.
+            </p>
+            <div class="pt-2">
+              <a href="#bestsellers" class="inline-flex items-center gap-3 bg-ink text-bone font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-full hover:bg-carbon transition-colors" data-magnetic>
+                EXPLORAR CATÁLOGO <span class="text-sm">[ ↓ ]</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Callout Flotante R1 -->
+          <div class="md:col-span-6 flex justify-start md:justify-end">
+            <div class="bg-white border border-neutral-200 rounded-2xl p-4 shadow-xl flex items-center gap-4 max-w-xs hover:border-ink transition-colors group">
+              <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=300&auto=format&fit=crop" 
+                   alt="Miniatura REVO Hoodie" 
+                   class="w-16 h-16 rounded-xl object-cover bg-neutral-100 group-hover:scale-105 transition-transform"
+                   onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop'">
+              <div class="space-y-1">
+                <div class="font-mono text-[10px] text-neutral-400 tracking-widest uppercase">ICONIC DROP</div>
+                <div class="font-display text-sm font-bold uppercase">REVO HOODIE — 129 €</div>
+                <a href="#scrolly" class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink hover:underline">
+                  Ver Drop ↗ <span class="text-[10px] text-neutral-400">2026</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TICKER INFINITO #1 -->
+    <section class="marquee py-4 bg-ink text-bone overflow-hidden border-y border-line" aria-label="Ticker informativo">
+      <div class="marquee-track font-display text-sm md:text-base font-extrabold uppercase tracking-widest space-x-8">
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+      </div>
+      <div class="marquee-track font-display text-sm md:text-base font-extrabold uppercase tracking-widest space-x-8" aria-hidden="true">
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+        <span>REVO STORE — NUEVA COLECCIÓN — CUSTOM WEAR — 2026 — EDICIÓN LIMITADA —</span>
+      </div>
+    </section>
+
+    <!-- SCROLLYTELLING CANVAS: THE REVO HOODIE (OPTIMIZADO CON RESCATE DE PERFORMANCE) -->
+    <section id="scrolly" class="relative bg-ink text-bone min-h-screen">
+      <div class="sticky top-0 h-screen w-full flex flex-col justify-between p-6 md:p-12 overflow-hidden">
+        
+        <!-- Header Técnico -->
+        <div class="flex justify-between items-start z-20 border-b border-line pb-4">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-tech text-neutral-400">[ DECONSTRUCTION // 001 ]</div>
+            <h2 class="font-display text-2xl md:text-4xl font-extrabold tracking-mega uppercase text-bone mt-1">
+              THE REVO HOODIE — DESPIECE TÉCNICO
+            </h2>
+          </div>
+          <!-- Frame HUD -->
+          <div id="frame-hud" class="font-mono text-xs md:text-sm text-neutral-300 bg-carbon px-4 py-2 rounded-full border border-line">
+            FRAME 001/120 — 00%
+          </div>
+        </div>
+
+        <!-- Canvas Central Procedural -->
+        <div class="relative flex-1 flex items-center justify-center my-4 pointer-events-none">
+          <canvas id="scrolly-canvas" class="max-w-full max-h-full aspect-square drop-shadow-2xl"></canvas>
+        </div>
+
+        <!-- 5 Steps Informativos -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-6 z-20 border-t border-line pt-4">
+          <div class="scrolly-step is-active" data-step="0">
+            <div class="font-mono text-[10px] text-neutral-500 uppercase">[ STEP 01 ]</div>
+            <div class="font-display text-sm md:text-base font-bold uppercase">01. SILUETA</div>
+            <div class="font-body text-xs text-neutral-400 mt-1">Patronaje Boxy 480 GSM con caída pesada.</div>
+          </div>
+
+          <div class="scrolly-step" data-step="1">
+            <div class="font-mono text-[10px] text-neutral-500 uppercase">[ STEP 02 ]</div>
+            <div class="font-display text-sm md:text-base font-bold uppercase">02. DESPIECE</div>
+            <div class="font-body text-xs text-neutral-400 mt-1">Capucha doble capa y mangas ergonómicas.</div>
+          </div>
+
+          <div class="scrolly-step" data-step="2">
+            <div class="font-mono text-[10px] text-neutral-500 uppercase">[ STEP 03 ]</div>
+            <div class="font-display text-sm md:text-base font-bold uppercase">03. CUSTOM</div>
+            <div class="font-body text-xs text-neutral-400 mt-1">Tipografía gótica en serigrafía de alta densidad.</div>
+          </div>
+
+          <div class="scrolly-step" data-step="3">
+            <div class="font-mono text-[10px] text-neutral-500 uppercase">[ STEP 04 ]</div>
+            <div class="font-display text-sm md:text-base font-bold uppercase">04. ENSAMBLAJE</div>
+            <div class="font-body text-xs text-neutral-400 mt-1">Costuras planas reforzadas de hilo industrial.</div>
+          </div>
+
+          <div class="scrolly-step col-span-2 md:col-span-1" data-step="4">
+            <div class="font-mono text-[10px] text-neutral-500 uppercase">[ STEP 05 ]</div>
+            <div class="font-display text-sm md:text-base font-bold uppercase">05. DROP</div>
+            <a href="#bestsellers" class="inline-block mt-1 font-mono text-xs text-bone underline hover:text-neutral-300">
+              RESERVAR AHORA ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BESTSELLERS BENTO-GRID -->
+    <section id="bestsellers" class="max-w-7xl mx-auto px-4 md:px-10 py-20">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-tech text-neutral-400">[ ARCHIVE // BESTSELLERS ]</div>
+          <h2 class="font-display text-3xl md:text-5xl font-extrabold uppercase tracking-mega mt-1">
+            PIEZAS DESTACADAS
+          </h2>
+        </div>
+        <div class="font-mono text-xs text-neutral-500">
+          DISPONIBILIDAD INMEDIATA — ENVÍO 24/48H
+        </div>
+      </div>
+
+      <!-- Bento Grid con Tag Vertical -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Tag Vertical R2 -->
+        <div class="md:col-span-2 bg-ink text-bone rounded-card p-6 flex md:flex-col justify-between items-center border border-line overflow-hidden relative">
+          <div class="font-mono text-xs tracking-widest uppercase [writing-mode:horizontal-tb] md:[writing-mode:vertical-rl] md:rotate-180 font-bold">
+            REVO BESTSELLER ARCHIVE
+          </div>
+          <div class="font-display text-3xl md:text-5xl font-extrabold tracking-mega opacity-20 select-none [writing-mode:horizontal-tb] md:[writing-mode:vertical-rl] md:rotate-180">
+            2026 DROP
+          </div>
+          <div class="font-mono text-[10px] text-neutral-400">
+            EDICIÓN 03
+          </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div class="md:col-span-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1: Custom Cargo Pants -->
+          <article class="product-card sm:col-span-2 lg:col-span-2 bg-white rounded-card p-6 border border-neutral-200 flex flex-col justify-between group hover:border-ink transition-all shadow-sm"
+                   data-id="REV-001" data-name="Custom Cargo Pants" data-price="129" data-selected-size="M" data-selected-color="negro">
+            <div class="flex justify-between items-start mb-4">
+              <span class="font-mono text-xs text-neutral-400">[ REV-001 ]</span>
+              <span class="bg-neutral-100 text-ink font-mono text-[10px] px-2.5 py-1 rounded-full uppercase font-semibold">Técnico</span>
+            </div>
+            
+            <div class="relative h-72 sm:h-80 my-2 overflow-hidden rounded-2xl bg-neutral-50 flex items-center justify-center">
+              <img src="https://images.unsplash.com/photo-1541099649105-5022d0117edd?q=80&w=1200&auto=format&fit=crop" 
+                   alt="Custom Cargo Pants" 
+                   loading="lazy"
+                   class="product-img w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                   onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop'">
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-neutral-100">
+              <div class="flex justify-between items-baseline">
+                <h3 class="font-display text-xl font-bold uppercase">Custom Cargo Pants</h3>
+                <span class="font-mono text-lg font-bold">129 €</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 size-group">
+                  <button class="size-btn px-3 py-1 text-xs font-mono rounded-lg border border-neutral-200 hover:border-ink transition-colors" data-size="S">S</button>
+                  <button class="size-btn px-3 py-1 text-xs font-mono rounded-lg border border-ink bg-ink text-white font-bold" data-size="M">M</button>
+                  <button class="size-btn px-3 py-1 text-xs font-mono rounded-lg border border-neutral-200 hover:border-ink transition-colors" data-size="L">L</button>
+                  <button class="size-btn px-3 py-1 text-xs font-mono rounded-lg border border-neutral-200 hover:border-ink transition-colors" data-size="XL">XL</button>
+                </div>
+
+                <div class="flex items-center gap-2 swatch-group">
+                  <button class="swatch w-5 h-5 rounded-full bg-black border-2 border-white ring-2 ring-ink transition-transform" data-color="negro" aria-label="Color Negro"></button>
+                  <button class="swatch w-5 h-5 rounded-full bg-neutral-500 border border-neutral-300 transition-transform" data-color="humo" aria-label="Color Humo"></button>
+                  <button class="swatch w-5 h-5 rounded-full bg-amber-100 border border-neutral-300 transition-transform" data-color="hueso" aria-label="Color Hueso"></button>
+                  <button class="swatch w-5 h-5 rounded-full bg-emerald-900 border border-neutral-300 transition-transform" data-color="oliva" aria-label="Color Oliva"></button>
+                </div>
+              </div>
+
+              <button class="add-btn w-full bg-ink text-bone font-mono text-xs uppercase py-3.5 rounded-full hover:bg-carbon transition-colors flex items-center justify-center gap-2" data-magnetic>
+                <span>Comprar Ahora</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Oversized Tee Gothic -->
+          <article class="product-card bg-white rounded-card p-6 border border-neutral-200 flex flex-col justify-between group hover:border-ink transition-all shadow-sm"
+                   data-id="REV-002" data-name="Oversized Tee Revo Gothic" data-price="49" data-selected-size="M" data-selected-color="negro">
+            <div class="flex justify-between items-start mb-4">
+              <span class="font-mono text-xs text-neutral-400">[ REV-002 ]</span>
+              <span class="bg-neutral-100 text-ink font-mono text-[10px] px-2.5 py-1 rounded-full uppercase font-semibold">Street</span>
+            </div>
+            
+            <div class="relative h-60 my-2 overflow-hidden rounded-2xl bg-neutral-50 flex items-center justify-center">
+              <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?q=80&w=1200&auto=format&fit=crop" 
+                   alt="Oversized Tee Revo Gothic" 
+                   loading="lazy"
+                   class="product-img w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                   onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop'">
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-neutral-100">
+              <div class="flex justify-between items-baseline">
+                <h3 class="font-display text-lg font-bold uppercase truncate">Oversized Tee "Revo Gothic"</h3>
+                <span class="font-mono text-base font-bold">49 €</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 size-group">
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-neutral-200" data-size="S">S</button>
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-ink bg-ink text-white font-bold" data-size="M">M</button>
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-neutral-200" data-size="L">L</button>
+                </div>
+                <div class="flex items-center gap-1.5 swatch-group">
+                  <button class="swatch w-4 h-4 rounded-full bg-black ring-2 ring-ink transition-transform" data-color="negro" aria-label="Color Negro"></button>
+                  <button class="swatch w-4 h-4 rounded-full bg-amber-100 border border-neutral-300 transition-transform" data-color="hueso" aria-label="Color Hueso"></button>
+                </div>
+              </div>
+
+              <button class="add-btn w-full bg-ink text-bone font-mono text-xs uppercase py-3 rounded-full hover:bg-carbon transition-colors" data-magnetic>
+                Comprar Ahora
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Leather Bomber Asfalto -->
+          <article class="product-card bg-white rounded-card p-6 border border-neutral-200 flex flex-col justify-between group hover:border-ink transition-all shadow-sm"
+                   data-id="REV-003" data-name="Leather Bomber Asfalto" data-price="289" data-selected-size="M" data-selected-color="negro">
+            <div class="flex justify-between items-start mb-4">
+              <span class="font-mono text-xs text-neutral-400">[ REV-003 ]</span>
+              <span class="bg-neutral-100 text-ink font-mono text-[10px] px-2.5 py-1 rounded-full uppercase font-semibold">Premium</span>
+            </div>
+            
+            <div class="relative h-60 my-2 overflow-hidden rounded-2xl bg-neutral-50 flex items-center justify-center">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=1200&auto=format&fit=crop" 
+                   alt="Leather Bomber Asfalto" 
+                   loading="lazy"
+                   class="product-img w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                   onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop'">
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-neutral-100">
+              <div class="flex justify-between items-baseline">
+                <h3 class="font-display text-lg font-bold uppercase truncate">Leather Bomber "Asfalto"</h3>
+                <span class="font-mono text-base font-bold">289 €</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 size-group">
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-ink bg-ink text-white font-bold" data-size="M">M</button>
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-neutral-200" data-size="L">L</button>
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-neutral-200" data-size="XL">XL</button>
+                </div>
+                <div class="flex items-center gap-1.5 swatch-group">
+                  <button class="swatch w-4 h-4 rounded-full bg-black ring-2 ring-ink transition-transform" data-color="negro" aria-label="Color Negro"></button>
+                  <button class="swatch w-4 h-4 rounded-full bg-neutral-600 border border-neutral-300 transition-transform" data-color="humo" aria-label="Color Humo"></button>
+                </div>
+              </div>
+
+              <button class="add-btn w-full bg-ink text-bone font-mono text-xs uppercase py-3 rounded-full hover:bg-carbon transition-colors" data-magnetic>
+                Comprar Ahora
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Cardholder ID-001 -->
+          <article class="product-card bg-white rounded-card p-6 border border-neutral-200 flex flex-col justify-between group hover:border-ink transition-all shadow-sm"
+                   data-id="REV-004" data-name="Cardholder ID-001" data-price="39" data-selected-size="ÚNICA" data-selected-color="negro">
+            <div class="flex justify-between items-start mb-4">
+              <span class="font-mono text-xs text-neutral-400">[ REV-004 ]</span>
+              <span class="bg-neutral-100 text-ink font-mono text-[10px] px-2.5 py-1 rounded-full uppercase font-semibold">Accesorio</span>
+            </div>
+            
+            <div class="relative h-60 my-2 overflow-hidden rounded-2xl bg-neutral-50 flex items-center justify-center">
+              <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=1200&auto=format&fit=crop" 
+                   alt="Cardholder ID-001" 
+                   loading="lazy"
+                   class="product-img w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                   onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop'">
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-neutral-100">
+              <div class="flex justify-between items-baseline">
+                <h3 class="font-display text-lg font-bold uppercase truncate">Cardholder "ID-001"</h3>
+                <span class="font-mono text-base font-bold">39 €</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 size-group">
+                  <button class="size-btn px-2.5 py-1 text-xs font-mono rounded border border-ink bg-ink text-white font-bold" data-size="ÚNICA">ÚNICA</button>
+                </div>
+                <div class="flex items-center gap-1.5 swatch-group">
+                  <button class="swatch w-4 h-4 rounded-full bg-black ring-2 ring-ink transition-transform" data-color="negro" aria-label="Color Negro"></button>
+                  <button class="swatch w-4 h-4 rounded-full bg-emerald-900 border border-neutral-300 transition-transform" data-color="oliva" aria-label="Color Oliva"></button>
+                </div>
+              </div>
+
+              <button class="add-btn w-full bg-ink text-bone font-mono text-xs uppercase py-3 rounded-full hover:bg-carbon transition-colors" data-magnetic>
+                Comprar Ahora
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5: Sneakers Revo Low -->
+          <article class="product-card bg-white rounded-card p-6 border border-neutral-200 flex flex-col justify-between group hover:border-ink transition-all shadow-sm"
+                   data-id="REV-005" data-name="Sneakers Revo Low" data-price="159" data-selected-size="42" data-selected-color="negro">
+            <div class="flex justify-between items-start mb-4">
+              <span class="font-mono text-xs text-neutral-400">[ REV-005 ]</span>
+              <span class="bg-neutral-100 text-ink font-mono text-[10px] px-2.5 py-1 rounded-full uppercase font-semibold">Footwear</span>
+            </div>
+            
+            <div class="relative h-60 my-2 overflow-hidden rounded-2xl bg-neutral-50 flex items-center justify-center">
+              <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1200&auto=format&fit=crop" 
+                   alt="Sneakers Revo Low" 
+                   loading="lazy"
+                   class="product-img w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                   onerror="this.src='https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1200&auto=format&fit=crop'">
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-neutral-100">
+              <div class="flex justify-between items-baseline">
+                <h3 class="font-display text-lg font-bold uppercase truncate">Sneakers "Revo Low"</h3>
+                <span class="font-mono text-base font-bold">159 €</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 size-group">
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-neutral-200" data-size="40">40</button>
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-ink bg-ink text-white font-bold" data-size="42">42</button>
+                  <button class="size-btn px-2 py-1 text-xs font-mono rounded border border-neutral-200" data-size="44">44</button>
+                </div>
+                <div class="flex items-center gap-1.5 swatch-group">
+                  <button class="swatch w-4 h-4 rounded-full bg-black ring-2 ring-ink transition-transform" data-color="negro" aria-label="Color Negro"></button>
+                  <button class="swatch w-4 h-4 rounded-full bg-neutral-400 border border-neutral-300 transition-transform" data-color="humo" aria-label="Color Humo"></button>
+                </div>
+              </div>
+
+              <button class="add-btn w-full bg-ink text-bone font-mono text-xs uppercase py-3 rounded-full hover:bg-carbon transition-colors" data-magnetic>
+                Comprar Ahora
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TICKER INFINITO #2 -->
+    <div class="marquee py-3 bg-neutral-200 text-ink overflow-hidden border-y border-neutral-300 font-mono text-xs uppercase tracking-widest">
+      <div class="marquee-track space-x-12">
+        <span>BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦</span>
+        <span>BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦</span>
+      </div>
+      <div class="marquee-track space-x-12" aria-hidden="true">
+        <span>BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦</span>
+        <span>BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦ BESTSELLERS ✦</span>
+      </div>
+    </div>
+
+    <!-- SECCIÓN CUSTOM INDUSTRIAL -->
+    <section id="custom" class="bg-ink text-bone py-24 px-4 md:px-10 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto space-y-20">
+        
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-line pb-8">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-tech text-neutral-400">[ WORKSHOP // LAB ]</div>
+            <h2 class="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-mega mt-2">
+              CUSTOM — ¿QUÉ ES?
+            </h2>
+          </div>
+          <p class="font-body text-sm text-neutral-400 max-w-md">
+            Cada prenda es intervenida artesanalmente en nuestro estudio de Madrid. Gráficas táctiles y tratamientos desgastados únicos por pieza.
+          </p>
+        </div>
+
+        <!-- Comparador Optimizado Antes / Después -->
+        <div class="space-y-4">
+          <div class="flex justify-between items-center font-mono text-xs text-neutral-400">
+            <span>[ ANTES: BLANCO CRUDO ]</span>
+            <span>DESLIZA PARA COMPARAR</span>
+            <span>[ DESPUÉS: CUSTOM GOTHIC ]</span>
+          </div>
+
+          <div id="ba-wrap" class="relative h-[360px] md:h-[500px] rounded-card overflow-hidden border border-line select-none">
+            <div class="absolute inset-0 bg-asphalt flex items-center justify-center p-8">
+              <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1200&auto=format&fit=crop" 
+                   alt="Prenda Base Cruda" 
+                   class="w-full h-full object-contain filter grayscale brightness-90">
+              <div class="absolute bottom-6 left-6 bg-ink/80 px-4 py-2 rounded-full font-mono text-xs">
+                BASE CRUDA // 00% INTERVENCIÓN
+              </div>
+            </div>
+
+            <div class="ba-after-layer absolute inset-0 bg-carbon flex items-center justify-center p-8">
+              <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?q=80&w=1200&auto=format&fit=crop" 
+                   alt="Prenda Customizada Final" 
+                   class="w-full h-full object-contain">
+              <div class="absolute bottom-6 right-6 bg-bone text-ink px-4 py-2 rounded-full font-mono text-xs font-bold">
+                REVO CUSTOM // SERIGRAFÍA TÁCTIL
+              </div>
+            </div>
+
+            <div class="ba-handle-line absolute top-0 bottom-0 w-0.5 bg-white pointer-events-none -translate-x-1/2 flex items-center justify-center">
+              <div class="w-8 h-8 rounded-full bg-white text-ink flex items-center justify-center shadow-lg font-mono text-[10px] font-bold">
+                ◄►
+              </div>
+            </div>
+
+            <input id="ba-range" type="range" min="0" max="100" value="50" 
+                   class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
+                   aria-label="Control deslizante comparador antes y después">
+          </div>
+        </div>
+
+        <!-- Rack Horizontal Snap -->
+        <div class="space-y-6">
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-display text-2xl font-bold uppercase tracking-wide">RACK DE TALLER</h3>
+            <span class="font-mono text-xs text-neutral-500">DESLIZAR HORIZONTALMENTE →</span>
+          </div>
+
+          <div class="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-none">
+            <div class="snap-start flex-shrink-0 w-72 md:w-80 bg-asphalt rounded-card p-5 border border-line space-y-4">
+              <div class="h-64 rounded-2xl overflow-hidden bg-carbon">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=600&auto=format&fit=crop" 
+                     alt="Rack Taller 01" class="w-full h-full object-cover">
+              </div>
+              <div class="flex justify-between items-center font-mono text-xs">
+                <span>ESTACIÓN 01</span>
+                <span class="text-neutral-400">PIGMENTACIÓN</span>
+              </div>
+            </div>
+
+            <div class="snap-start flex-shrink-0 w-72 md:w-80 bg-asphalt rounded-card p-5 border border-line space-y-4">
+              <div class="h-64 rounded-2xl overflow-hidden bg-carbon">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop" 
+                     alt="Rack Taller 02" class="w-full h-full object-cover">
+              </div>
+              <div class="flex justify-between items-center font-mono text-xs">
+                <span>ESTACIÓN 02</span>
+                <span class="text-neutral-400">ACABADO GOTHIC</span>
+              </div>
+            </div>
+
+            <div class="snap-start flex-shrink-0 w-72 md:w-80 bg-asphalt rounded-card p-5 border border-line space-y-4">
+              <div class="h-64 rounded-2xl overflow-hidden bg-carbon">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop" 
+                     alt="Rack Taller 03" class="w-full h-full object-cover">
+              </div>
+              <div class="flex justify-between items-center font-mono text-xs">
+                <span>ESTACIÓN 03</span>
+                <span class="text-neutral-400">CURADO TÉRMICO</span>
+              </div>
+            </div>
+
+            <div class="snap-start flex-shrink-0 w-72 md:w-80 bg-asphalt rounded-card p-5 border border-line space-y-4">
+              <div class="h-64 rounded-2xl overflow-hidden bg-carbon">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop" 
+                     alt="Rack Taller 04" class="w-full h-full object-cover">
+              </div>
+              <div class="flex justify-between items-center font-mono text-xs">
+                <span>ESTACIÓN 04</span>
+                <span class="text-neutral-400">CONTROL CALIDAD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Final -->
+        <div class="bg-carbon rounded-card p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 border border-line">
+          <div class="space-y-2 text-center md:text-left">
+            <h4 class="font-display text-2xl md:text-3xl font-bold uppercase">¿Tienes un proyecto custom en mente?</h4>
+            <p class="font-body text-xs md:text-sm text-neutral-400">Aceptamos pedidos individuales y producciones para colectivos.</p>
+          </div>
+          <a href="#footer" class="bg-bone text-ink font-mono text-xs uppercase px-8 py-4 rounded-full font-bold hover:bg-white transition-colors tracking-wider whitespace-nowrap" data-magnetic>
+            Crear mi custom ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ASIDE: CART DRAWER + OVERLAY -->
+  <div id="cart-overlay" class="fixed inset-0 bg-ink/70 z-[90] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" 
+         class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-[91] shadow-2xl flex flex-col justify-between translate-x-full transition-transform duration-300 ease-out">
+    
+    <!-- Drawer Header -->
+    <div class="p-6 border-b border-neutral-200 flex justify-between items-center bg-bone">
+      <div>
+        <div class="font-mono text-[10px] text-neutral-400 uppercase">[ TU SELECCIÓN ]</div>
+        <h2 id="cart-title" class="font-display text-xl font-bold uppercase tracking-mega">Bolsa de Compra</h2>
+      </div>
+      <button id="cart-close" class="p-2 text-ink hover:bg-neutral-200 rounded-full transition-colors" aria-label="Cerrar bolsa de compra">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Barra de Envío Gratis -->
+    <div class="bg-neutral-100 px-6 py-3 border-b border-neutral-200 font-mono text-xs">
+      <div id="ship-bar-txt" class="flex justify-between mb-1.5 text-[11px] text-neutral-600">
+        <span>ENVÍO GRATIS A PARTIR DE 150 €</span>
+        <span id="ship-diff">Faltan 150 €</span>
+      </div>
+      <div class="w-full bg-neutral-300 h-1.5 rounded-full overflow-hidden">
+        <div id="ship-progress" class="bg-ink h-full w-0 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Lista de Items en Carrito -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-neutral-100"></div>
+
+    <!-- Drawer Footer -->
+    <div class="p-6 border-t border-neutral-200 bg-bone space-y-4">
+      <div class="space-y-1.5 font-mono text-xs">
+        <div class="flex justify-between text-neutral-500">
+          <span>SUBTOTAL</span>
+          <span id="cart-subtotal">0,00 €</span>
+        </div>
+        <div class="flex justify-between text-neutral-500">
+          <span>ENVÍO</span>
+          <span id="cart-shipping">Calculado en checkout</span>
+        </div>
+        <div class="flex justify-between text-ink font-bold text-base pt-2 border-t border-neutral-200">
+          <span>TOTAL</span>
+          <span id="cart-total">0,00 €</span>
+        </div>
+      </div>
+
+      <button id="checkout-btn" class="w-full bg-ink text-bone font-mono text-xs uppercase py-4 rounded-full font-bold hover:bg-carbon transition-colors tracking-widest flex items-center justify-center gap-2">
+        <span>FINALIZAR PEDIDO</span>
+        <i data-lucide="lock" class="w-4 h-4"></i>
+      </button>
+
+      <div class="font-mono text-[10px] text-center text-neutral-400">
+        PAGO SEGURO // STRIPE & APPLE PAY COMPATIBLE
+      </div>
+    </div>
+  </aside>
+
+  <!-- TAB-BAR MOBILE ESTILO IOS -->
+  <nav id="tabbar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-bone/95 border-t border-neutral-200 px-6 py-3 flex justify-between items-center" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+    <a href="#hero" class="flex flex-col items-center gap-1 text-ink focus:outline-none" aria-label="Inicio">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="font-mono text-[9px] uppercase font-semibold">Inicio</span>
+    </a>
+    <button id="tab-search-btn" class="flex flex-col items-center gap-1 text-neutral-500 hover:text-ink focus:outline-none" aria-label="Buscar">
+      <i data-lucide="search" class="w-5 h-5"></i>
+      <span class="font-mono text-[9px] uppercase font-semibold">Buscar</span>
+    </button>
+    <button id="tab-cart-btn" class="flex flex-col items-center gap-1 text-neutral-500 hover:text-ink relative focus:outline-none" aria-label="Bolsa">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+      <span id="tab-cart-count" class="absolute -top-1 right-1 bg-ink text-white text-[8px] font-mono w-3.5 h-3.5 rounded-full flex items-center justify-center">0</span>
+      <span class="font-mono text-[9px] uppercase font-semibold">Bolsa</span>
+    </button>
+    <a href="#footer" class="flex flex-col items-center gap-1 text-neutral-500 hover:text-ink focus:outline-none" aria-label="Cuenta">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="font-mono text-[9px] uppercase font-semibold">ID</span>
+    </a>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="bg-ink text-bone pt-20 pb-28 md:pb-16 px-4 md:px-10 border-t border-line">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-line pb-16">
+        <div class="lg:col-span-6 space-y-2">
+          <div class="font-mono text-xs uppercase tracking-tech text-neutral-400">[ PRIVILEGED ACCESS ]</div>
+          <h3 class="font-display text-3xl md:text-4xl font-extrabold uppercase tracking-mega">ÚNETE AL DROP PRIVADO</h3>
+          <p class="font-body text-xs md:text-sm text-neutral-400">Recibe coordenadas de drops secretos y piezas únicas antes que nadie.</p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" required placeholder="TU EMAIL // CORREO..." 
+                   class="bg-asphalt border border-line text-bone font-mono text-xs px-5 py-4 rounded-full flex-1 focus:border-bone outline-none uppercase"
+                   aria-label="Correo electrónico para newsletter">
+            <button type="submit" class="bg-bone text-ink font-mono text-xs uppercase px-8 py-4 rounded-full font-bold hover:bg-white transition-colors tracking-wider whitespace-nowrap" data-magnetic>
+              UNIRME AL DROP [ ✦ ]
+            </button>
+          </form>
+          <div id="newsletter-success" class="hidden mt-3 font-mono text-xs text-emerald-400">
+            ✓ EMAIL REGISTRADO EN EL LOTE 003. TE NOTIFICAREMOS AL SIGUIENTE DROP.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 font-mono text-xs">
+        <div class="space-y-3">
+          <div class="text-neutral-500 uppercase font-bold">[ EXPLORAR ]</div>
+          <ul class="space-y-2 text-neutral-300">
+            <li><a href="#hero" class="hover:text-white transition-colors">Lookbook 2026</a></li>
+            <li><a href="#bestsellers" class="hover:text-white transition-colors">Prendas Custom</a></li>
+            <li><a href="#scrolly" class="hover:text-white transition-colors">Despiece Técnico</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <div class="text-neutral-500 uppercase font-bold">[ COMUNIDAD ]</div>
+          <ul class="space-y-2 text-neutral-300">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">Instagram ↗</a></li>
+            <li><a href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">TikTok ↗</a></li>
+            <li><a href="https://discord.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">Discord Guild ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <div class="text-neutral-500 uppercase font-bold">[ LEGAL ]</div>
+          <ul class="space-y-2 text-neutral-300">
+            <li><a href="#" class="hover:text-white transition-colors">Términos de Servicio</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Política de Privacidad</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Envíos & Devoluciones</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <div class="text-neutral-500 uppercase font-bold">[ TALLER ]</div>
+          <p class="text-neutral-400 leading-relaxed">
+            Calle del Barco 24, Malasaña<br>
+            28004 Madrid, España<br>
+            <span class="text-neutral-500">contact@revo-store.com</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-line font-mono text-[11px] text-neutral-500">
+        <div>[ HECHO EN MADRID — LOTE 003.201 ]</div>
+        <div>© 2026 REVO STORE. TODOS LOS DERECHOS RESERVADOS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT CORE OPTIMIZADO: SIN CONFLICTOS DE SCROLL -->
+  <script>
+    window.REVO = {
+      cart: {
+        items: [],
+        add: null,
+        remove: null,
+        updateQty: null,
+        total: 0,
+        count: 0
+      },
+      renderFrame: null
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // 1. Integración de Alta Precisión: Lenis + GSAP ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let lenis = null;
+      if (!prefersReducedMotion) {
+        lenis = new Lenis({
+          duration: 1.0,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1.0,
+          touchMultiplier: 1.5,
+          infinite: false
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // 2. Simulación de Loader
+      const loader = document.getElementById('loader');
+      const loaderCount = document.getElementById('loader-count');
+      const loaderBar = document.getElementById('loader-bar');
+      let progress = 0;
+
+      const loadInterval = setInterval(() => {
+        progress += Math.floor(Math.random() * 20) + 12;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(loadInterval);
+          loaderCount.textContent = '100%';
+          loaderBar.style.width = '100%';
+          setTimeout(() => {
+            gsap.to(loader, {
+              yPercent: -100,
+              duration: 0.6,
+              ease: 'power3.inOut',
+              onComplete: () => {
+                loader.style.display = 'none';
+                ScrollTrigger.refresh();
+              }
+            });
+          }, 150);
+        } else {
+          loaderCount.textContent = progress < 10 ? `00${progress}%` : (progress < 100 ? `0${progress}%` : `${progress}%`);
+          loaderBar.style.width = `${progress}%`;
+        }
+      }, 25);
+
+      // 3. Canvas Procedural Scrollytelling (Con caché de estado para 0 re-renders de DOM)
+      const canvas = document.getElementById('scrolly-canvas');
+      const ctx = canvas ? canvas.getContext('2d', { alpha: true }) : null;
+      const frameHud = document.getElementById('frame-hud');
+      const stepElements = Array.from(document.querySelectorAll('.scrolly-step'));
+
+      let lastActiveStepIndex = -1;
+      let lastHudPct = -1;
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const rect = canvas.getBoundingClientRect();
+        const size = Math.min(rect.width || 380, window.innerHeight * 0.48);
+        canvas.width = Math.floor(size * dpr);
+        canvas.height = Math.floor(size * dpr);
+        ctx.resetTransform();
+        ctx.scale(dpr, dpr);
+      }
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+
+      const bell = (p, a, b) => {
+        if (p < a || p > b) return 0;
+        const mid = (a + b) / 2;
+        return p <= mid ? (p - a) / (mid - a) : (b - p) / (b - mid);
+      };
+      const stepFn = (p, a, b) => {
+        if (p < a) return 0;
+        if (p > b) return 1;
+        return (p - a) / (b - a);
+      };
+
+      REVO.renderFrame = function(p) {
+        if (!ctx || !canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = canvas.width / dpr;
+        const h = canvas.height / dpr;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const angle = p * Math.PI * 2;
+        let scaleX = Math.cos(angle);
+        if (Math.abs(scaleX) < 0.12) scaleX = scaleX < 0 ? -0.12 : 0.12;
+
+        const explode = bell(p, 0.18, 0.72);
+        const zoom = 1 + stepFn(p, 0.85, 1.0) * 0.35;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scaleX * zoom, zoom);
+
+        // Sombra
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(0, 140, 85 * Math.abs(scaleX), 16, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+        ctx.fill();
+        ctx.restore();
+
+        // Capucha
+        ctx.save();
+        ctx.translate(0, -explode * 65);
+        ctx.beginPath();
+        ctx.arc(0, -75, 48, Math.PI * 0.8, Math.PI * 0.2, false);
+        ctx.lineTo(28, -35);
+        ctx.lineTo(-28, -35);
+        ctx.closePath();
+        ctx.fillStyle = '#1c1c1c';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#3a3a3a';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(0, -65, 20, 30, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f0f0f';
+        ctx.fill();
+        ctx.restore();
+
+        // Mangas
+        ctx.save();
+        ctx.save();
+        ctx.translate(-70 - explode * 40, -10 + explode * 15);
+        ctx.rotate(-0.15 - explode * 0.2);
+        ctx.fillStyle = '#171717';
+        ctx.strokeStyle = '#333333';
+        ctx.lineWidth = 2;
+        ctx.fillRect(-18, -30, 36, 120);
+        ctx.strokeRect(-18, -30, 36, 120);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(70 + explode * 40, -10 + explode * 15);
+        ctx.rotate(0.15 + explode * 0.2);
+        ctx.fillStyle = '#171717';
+        ctx.strokeStyle = '#333333';
+        ctx.lineWidth = 2;
+        ctx.fillRect(-18, -30, 36, 120);
+        ctx.strokeRect(-18, -30, 36, 120);
+        ctx.restore();
+        ctx.restore();
+
+        // Torso Boxy
+        ctx.save();
+        ctx.translate(0, explode * 10);
+        ctx.fillStyle = '#1a1a1a';
+        ctx.strokeStyle = '#333333';
+        ctx.lineWidth = 2.5;
+        
+        ctx.beginPath();
+        ctx.moveTo(-60, -35);
+        ctx.lineTo(60, -35);
+        ctx.lineTo(68, 85);
+        ctx.lineTo(-68, 85);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#121212';
+        ctx.fillRect(-68, 85, 136, 18);
+        ctx.strokeRect(-68, 85, 136, 18);
+
+        // Bolsillo
+        ctx.save();
+        ctx.translate(0, explode * 45);
+        ctx.fillStyle = '#151515';
+        ctx.strokeStyle = '#3a3a3a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-42, 25);
+        ctx.lineTo(42, 25);
+        ctx.lineTo(52, 75);
+        ctx.lineTo(-52, 75);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Gráfica
+        if (scaleX > 0) {
+          const printOpacity = stepFn(p, 0.40, 0.65);
+          if (printOpacity > 0) {
+            ctx.save();
+            ctx.globalAlpha = printOpacity;
+            ctx.fillStyle = '#F5F5F7';
+            ctx.font = 'bold 22px "Syne", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('REVO✦', 0, 5);
+
+            const scanY = -20 + (p * 80) % 50;
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(-45, scanY);
+            ctx.lineTo(45, scanY);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-10, -30);
+          ctx.lineTo(-12, 10 + Math.sin(p * 15) * 4);
+          ctx.moveTo(10, -30);
+          ctx.lineTo(12, 12 + Math.cos(p * 15) * 4);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+        ctx.restore();
+
+        // Mutación controlada de DOM solo cuando el valor cambia
+        const pct = Math.round(p * 100);
+        if (pct !== lastHudPct && frameHud) {
+          lastHudPct = pct;
+          const frameNum = Math.min(120, Math.max(1, Math.floor(p * 119) + 1));
+          const formattedFrame = frameNum < 10 ? `00${frameNum}` : (frameNum < 100 ? `0${frameNum}` : `${frameNum}`);
+          frameHud.textContent = `FRAME ${formattedFrame}/120 — ${pct < 10 ? '0' + pct : pct}%`;
+        }
+
+        let currentStepIndex = 0;
+        if (p < 0.20) currentStepIndex = 0;
+        else if (p < 0.45) currentStepIndex = 1;
+        else if (p < 0.70) currentStepIndex = 2;
+        else if (p < 0.90) currentStepIndex = 3;
+        else currentStepIndex = 4;
+
+        if (currentStepIndex !== lastActiveStepIndex) {
+          lastActiveStepIndex = currentStepIndex;
+          stepElements.forEach((el, idx) => {
+            if (idx === currentStepIndex) {
+              el.classList.add('is-active');
+            } else {
+              el.classList.remove('is-active');
+            }
+          });
+        }
+      };
+
+      // Control del ScrollTrigger Scrollytelling
+      const isMobile = window.innerWidth < 768;
+      ScrollTrigger.create({
+        trigger: '#scrolly',
+        start: 'top top',
+        end: isMobile ? '+=800' : '+=1400',
+        pin: true,
+        scrub: 0.5,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          REVO.renderFrame(self.progress);
+        }
+      });
+      REVO.renderFrame(0);
+
+      // 4. Carrito & Variantes
+      const STORAGE_KEY = 'revo:cart:v1';
+      const cartOverlay = document.getElementById('cart-overlay');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartCloseBtn = document.getElementById('cart-close');
+      const cartOpenBtn = document.getElementById('cart-open');
+      const tabCartBtn = document.getElementById('tab-cart-btn');
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cartCountEl = document.getElementById('cart-count');
+      const tabCartCountEl = document.getElementById('tab-cart-count');
+      const cartTotalEl = document.getElementById('cart-total');
+      const cartSubtotalEl = document.getElementById('cart-subtotal');
+      const shipDiffEl = document.getElementById('ship-diff');
+      const shipProgressEl = document.getElementById('ship-progress');
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+
+      const currencyFormatter = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastMsg.textContent = msg;
+        gsap.killTweensOf(toastEl);
+        gsap.to(toastEl, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' });
+        gsap.to(toastEl, { opacity: 0, y: -16, duration: 0.2, delay: 1.8, ease: 'power2.in' });
+      }
+
+      function loadCart() {
+        try {
+          const data = localStorage.getItem(STORAGE_KEY);
+          REVO.cart.items = data ? JSON.parse(data) : [];
+        } catch (e) {
+          REVO.cart.items = [];
+        }
+        renderCart();
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(REVO.cart.items));
+        } catch (e) {}
+        renderCart();
+      }
+
+      function openCart() {
+        cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        cartDrawer.classList.remove('translate-x-full');
+        document.body.classList.add('no-scroll');
+        cartOpenBtn.setAttribute('aria-expanded', 'true');
+        if (lenis) lenis.stop();
+        if (cartCloseBtn) cartCloseBtn.focus();
+      }
+
+      function closeCart() {
+        cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+        cartDrawer.classList.add('translate-x-full');
+        document.body.classList.remove('no-scroll');
+        cartOpenBtn.setAttribute('aria-expanded', 'false');
+        if (lenis) lenis.start();
+        if (cartOpenBtn) cartOpenBtn.focus();
+      }
+
+      if (cartOpenBtn) cartOpenBtn.addEventListener('click', openCart);
+      if (tabCartBtn) tabCartBtn.addEventListener('click', openCart);
+      if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
+      if (cartOverlay) cartOverlay.addEventListener('click', closeCart);
+
+      REVO.cart.add = function(product) {
+        const existing = REVO.cart.items.find(i => i.id === product.id && i.size === product.size && i.color === product.color);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          REVO.cart.items.push({ ...product, qty: 1 });
+        }
+        saveCart();
+        showToast(`${product.name} [${product.size} / ${product.color}] añadido`);
+      };
+
+      REVO.cart.remove = function(index) {
+        REVO.cart.items.splice(index, 1);
+        saveCart();
+      };
+
+      REVO.cart.updateQty = function(index, delta) {
+        const item = REVO.cart.items[index];
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          REVO.cart.items.splice(index, 1);
+        }
+        saveCart();
+      };
+
+      function renderCart() {
+        const items = REVO.cart.items;
+        let total = 0;
+        let count = 0;
+
+        cartItemsContainer.innerHTML = '';
+
+        if (items.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="h-64 flex flex-col items-center justify-center text-center space-y-3 font-mono text-neutral-400">
+              <i data-lucide="shopping-bag" class="w-10 h-10 stroke-[1.5]"></i>
+              <p class="text-xs uppercase tracking-wider">Tu bolsa está vacía</p>
+              <a href="#bestsellers" class="text-ink text-xs underline uppercase font-bold" onclick="document.getElementById('cart-close').click()">Explorar Catálogo</a>
+            </div>
+          `;
+          lucide.createIcons();
+        } else {
+          items.forEach((item, idx) => {
+            const itemSubtotal = item.price * item.qty;
+            total += itemSubtotal;
+            count += item.qty;
+
+            const div = document.createElement('div');
+            div.className = 'pt-4 flex gap-4 items-center justify-between';
+            div.innerHTML = `
+              <div class="space-y-1">
+                <div class="font-mono text-[10px] text-neutral-400 uppercase">[ ${item.id} ]</div>
+                <div class="font-display text-sm font-bold uppercase">${item.name}</div>
+                <div class="font-mono text-xs text-neutral-500">Talla: <span class="text-ink font-bold">${item.size}</span> | Color: <span class="text-ink font-bold capitalize">${item.color}</span></div>
+                <div class="font-mono text-xs font-bold text-ink">${currencyFormatter.format(item.price)}</div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="flex items-center border border-neutral-300 rounded-full font-mono text-xs overflow-hidden">
+                  <button class="px-2.5 py-1 hover:bg-neutral-100" onclick="REVO.cart.updateQty(${idx}, -1)" aria-label="Disminuir cantidad">-</button>
+                  <span class="px-2 font-bold">${item.qty}</span>
+                  <button class="px-2.5 py-1 hover:bg-neutral-100" onclick="REVO.cart.updateQty(${idx}, 1)" aria-label="Aumentar cantidad">+</button>
+                </div>
+                <button class="text-neutral-400 hover:text-red-500 p-1" onclick="REVO.cart.remove(${idx})" aria-label="Eliminar producto">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            `;
+            cartItemsContainer.appendChild(div);
+          });
+          lucide.createIcons();
+        }
+
+        REVO.cart.total = total;
+        REVO.cart.count = count;
+
+        if (cartCountEl) cartCountEl.textContent = count;
+        if (tabCartCountEl) tabCartCountEl.textContent = count;
+        if (cartTotalEl) cartTotalEl.textContent = currencyFormatter.format(total);
+        if (cartSubtotalEl) cartSubtotalEl.textContent = currencyFormatter.format(total);
+
+        const freeShipThreshold = 150;
+        const progressPct = Math.min(100, (total / freeShipThreshold) * 100);
+        if (shipProgressEl) shipProgressEl.style.width = `${progressPct}%`;
+        if (shipDiffEl) {
+          if (total >= freeShipThreshold) {
+            shipDiffEl.textContent = '¡TIENES ENVÍO GRATIS!';
+            shipDiffEl.classList.add('text-emerald-600', 'font-bold');
+          } else {
+            const diff = freeShipThreshold - total;
+            shipDiffEl.textContent = `Faltan ${currencyFormatter.format(diff)}`;
+            shipDiffEl.classList.remove('text-emerald-600', 'font-bold');
+          }
+        }
+      }
+
+      // Variantes
+      const COLOR_FILTERS = {
+        negro: 'none',
+        humo: 'grayscale(1) brightness(1.25)',
+        hueso: 'grayscale(1) brightness(1.7)',
+        oliva: 'sepia(0.35) hue-rotate(40deg)'
+      };
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        const sizeBtns = card.querySelectorAll('.size-btn');
+        sizeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            sizeBtns.forEach(b => {
+              b.classList.remove('border-ink', 'bg-ink', 'text-white', 'font-bold');
+              b.classList.add('border-neutral-200');
+            });
+            btn.classList.add('border-ink', 'bg-ink', 'text-white', 'font-bold');
+            btn.classList.remove('border-neutral-200');
+            card.dataset.selectedSize = btn.getAttribute('data-size');
+          });
+        });
+
+        const swatches = card.querySelectorAll('.swatch');
+        const img = card.querySelector('.product-img');
+        swatches.forEach(sw => {
+          sw.addEventListener('click', () => {
+            swatches.forEach(s => s.classList.remove('ring-2', 'ring-ink', 'scale-110'));
+            sw.classList.add('ring-2', 'ring-ink', 'scale-110');
+            const color = sw.getAttribute('data-color');
+            card.dataset.selectedColor = color;
+            if (img && COLOR_FILTERS[color] !== undefined) {
+              img.style.filter = COLOR_FILTERS[color];
+            }
+          });
+        });
+
+        const addBtn = card.querySelector('.add-btn');
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            const id = card.getAttribute('data-id');
+            const name = card.getAttribute('data-name');
+            const price = parseFloat(card.getAttribute('data-price')) || 0;
+            const size = card.dataset.selectedSize || 'M';
+            const color = card.dataset.selectedColor || 'negro';
+
+            REVO.cart.add({ id, name, price, size, color });
+          });
+        }
+      });
+
+      loadCart();
+
+      // 5. Before/After Slider
+      const baRange = document.getElementById('ba-range');
+      const baWrap = document.getElementById('ba-wrap');
+      if (baRange && baWrap) {
+        baRange.addEventListener('input', (e) => {
+          baWrap.style.setProperty('--pos', `${e.target.value}%`);
+        }, { passive: true });
+      }
+
+      // 6. Botones Magnéticos
+      if (!prefersReducedMotion) {
+        document.querySelectorAll('[data-magnetic]').forEach(el => {
+          const xTo = gsap.quickTo(el, 'x', { duration: 0.3, ease: 'power3.out' });
+          const yTo = gsap.quickTo(el, 'y', { duration: 0.3, ease: 'power3.out' });
+
+          el.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = el.getBoundingClientRect();
+            const x = (e.clientX - (left + width / 2)) * 0.25;
+            const y = (e.clientY - (top + height / 2)) * 0.25;
+            xTo(x);
+            yTo(y);
+          });
+
+          el.addEventListener('mouseleave', () => {
+            xTo(0);
+            yTo(0);
+          });
+        });
+      }
+
+      // 7. Buscador
+      const searchInput = document.getElementById('search-input');
+      const tabSearchBtn = document.getElementById('tab-search-btn');
+      function filterProducts(query) {
+        const q = query.trim().toLowerCase();
+        document.querySelectorAll('.product-card').forEach(card => {
+          const name = (card.getAttribute('data-name') || '').toLowerCase();
+          card.style.display = name.includes(q) ? '' : 'none';
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => filterProducts(e.target.value), { passive: true });
+      }
+      if (tabSearchBtn) {
+        tabSearchBtn.addEventListener('click', () => {
+          window.location.hash = '#bestsellers';
+          if (searchInput) searchInput.focus();
+        });
+      }
+
+      // 8. Menú Mobile
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuOpenBtn = document.getElementById('menu-open');
+      const menuCloseBtn = document.getElementById('menu-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function openMobileMenu() {
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.classList.add('no-scroll');
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+        if (lenis) lenis.stop();
+        if (menuCloseBtn) menuCloseBtn.focus();
+        gsap.fromTo(mobileNavLinks, 
+          { y: 15, opacity: 0 }, 
+          { y: 0, opacity: 1, stagger: 0.05, duration: 0.3, ease: 'power2.out' }
+        );
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        document.body.classList.remove('no-scroll');
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        if (lenis) lenis.start();
+        if (menuOpenBtn) menuOpenBtn.focus();
+      }
+
+      if (menuOpenBtn) menuOpenBtn.addEventListener('click', openMobileMenu);
+      if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMobileMenu);
+      mobileNavLinks.forEach(l => l.addEventListener('click', closeMobileMenu));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCart();
+          closeMobileMenu();
+        }
+      });
+
+      // 9. Newsletter
+      const newsletterForm = document.getElementById('newsletter-form');
+      const newsletterSuccess = document.getElementById('newsletter-success');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          newsletterForm.reset();
+          if (newsletterSuccess) {
+            newsletterSuccess.classList.remove('hidden');
+            setTimeout(() => newsletterSuccess.classList.add('hidden'), 5000);
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- SCRIPT THREE.JS: ULTRA FLUIDO CON INTERSECTION OBSERVER -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('hero-3d');
+    const heroSection = document.getElementById('hero');
+    const fallbackImg = document.getElementById('hero-model-fallback');
+
+    if (container) {
+      try {
+        const scene = new THREE.Scene();
+        const width = container.clientWidth || 400;
+        const height = container.clientHeight || 500;
+
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        camera.position.set(0, 0.5, 4.8);
+
+        const renderer = new THREE.WebGLRenderer({ 
+          alpha: true, 
+          antialias: true, 
+          powerPreference: 'high-performance' 
+        });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableZoom = false;
+        controls.enablePan = false;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.2;
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+
+        const hoodieMaterial = new THREE.MeshStandardMaterial({
+          color: 0x141414,
+          roughness: 0.55,
+          metalness: 0.2
+        });
+
+        const accentMaterial = new THREE.MeshStandardMaterial({
+          color: 0x222222,
+          roughness: 0.4,
+          metalness: 0.3
+        });
+
+        const group = new THREE.Group();
+
+        // Geometrías optimizadas
+        const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.85, 1.3, 6, 18), hoodieMaterial);
+        torso.position.y = -0.1;
+        torso.castShadow = true;
+        group.add(torso);
+
+        const hood = new THREE.Mesh(new THREE.SphereGeometry(0.65, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.7), hoodieMaterial);
+        hood.position.set(0, 0.95, -0.05);
+        hood.castShadow = true;
+        group.add(hood);
+
+        const armGeo = new THREE.CapsuleGeometry(0.24, 1.2, 5, 12);
+        const leftArm = new THREE.Mesh(armGeo, hoodieMaterial);
+        leftArm.position.set(-1.0, 0.1, 0);
+        leftArm.rotation.z = Math.PI * 0.18;
+        leftArm.castShadow = true;
+        group.add(leftArm);
+
+        const rightArm = new THREE.Mesh(armGeo, hoodieMaterial);
+        rightArm.position.set(1.0, 0.1, 0);
+        rightArm.rotation.z = -Math.PI * 0.18;
+        rightArm.castShadow = true;
+        group.add(rightArm);
+
+        const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.45, 0.2), accentMaterial);
+        pocket.position.set(0, -0.3, 0.76);
+        pocket.castShadow = true;
+        group.add(pocket);
+
+        // Textura Canvas
+        const canvasTex = document.createElement('canvas');
+        canvasTex.width = 512;
+        canvasTex.height = 256;
+        const ctxTex = canvasTex.getContext('2d');
+
+        function drawTexture() {
+          ctxTex.clearRect(0, 0, 512, 256);
+          ctxTex.fillStyle = '#FFFFFF';
+          ctxTex.font = 'bold 72px "Syne", sans-serif';
+          ctxTex.textAlign = 'center';
+          ctxTex.textBaseline = 'middle';
+          ctxTex.fillText('REVO✦', 256, 128);
+        }
+        drawTexture();
+        document.fonts.ready.then(() => {
+          drawTexture();
+          texture.needsUpdate = true;
+        });
+
+        const texture = new THREE.CanvasTexture(canvasTex);
+        const graphicMat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0.9 });
+        const graphicMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.4), graphicMat);
+        graphicMesh.position.set(0, 0.22, 0.86);
+        group.add(graphicMesh);
+
+        const cordGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.45, 6);
+        const cordMat = new THREE.MeshStandardMaterial({ color: 0xF5F5F7, roughness: 0.2 });
+        
+        const cordLeft = new THREE.Mesh(cordGeo, cordMat);
+        cordLeft.position.set(-0.14, 0.55, 0.72);
+        cordLeft.rotation.z = -0.05;
+        group.add(cordLeft);
+
+        const cordRight = new THREE.Mesh(cordGeo, cordMat);
+        cordRight.position.set(0.14, 0.55, 0.72);
+        cordRight.rotation.z = 0.05;
+        group.add(cordRight);
+
+        scene.add(group);
+
+        // Suelo
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.25 }));
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -1.4;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        // Iluminación
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+        keyLight.position.set(2.5, 4, 3);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 512;
+        keyLight.shadow.mapSize.height = 512;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        rimLight.position.set(-3, 2, -4);
+        scene.add(rimLight);
+
+        window.addEventListener('resize', () => {
+          if (!container) return;
+          const w = container.clientWidth;
+          const h = container.clientHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }, { passive: true });
+
+        // Loop de Render pausado con IntersectionObserver
+        let isHeroVisible = true;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            isHeroVisible = entry.isIntersecting;
+          });
+        }, { threshold: 0.05 });
+
+        if (heroSection) observer.observe(heroSection);
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!isHeroVisible) return;
+
+          const t = clock.getElapsedTime();
+          group.position.y = Math.sin(t * 0.8) * 0.06;
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        animate();
+
+      } catch (err) {
+        console.warn('Three.js fallback activado:', err);
+        if (fallbackImg) fallbackImg.classList.remove('hidden');
+        if (container) container.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
